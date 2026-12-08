@@ -1,0 +1,55 @@
+#+t** omm And Signal Theory
+#+AUTHOR: Rahil Prakash
+#+STARTUP: overview
+
+* Linear Time-Invariant Systems
+** System
+A system takes input of one or more signals and outputs one or more signals (Think the Quadrature Down Converter)
+*** Linear System
+Let $x_1(t)$ and $x_2(t)$ denote arbitrary input signals and let $y_1(t)$ and $y_2(t)$ be their outputs. Then, for arbitrary scalars $a_1$ and $a_2$, the response of the system to input $$a_1x_1(t) + a_2x_2(t)$$ is $$a_1y_1(t) + a_2y_2(t)$$.
+Examples:
++ $$y(t) = \int_{t-1}^{t+1}x(\tau) \, d\tau$$ (time invariant)
++ $$y(t) = (3-2j)x(1-t)$$ (time varying)
+*** Time Invariant System
+Let $y(t)$ denote the system response to an arbitrary signal $x(t)$. If an arbitrary time shifted input causes the same time shift in the output it is time invariant. $$x_1(t) = x(t - \tau) \rightarrow y_1(t) = y(t -\tau)$$
+Examples:
++ $$y(t) = e^{2x(t-1)}$$ (nonlinear)
++ $$\int_{-\infty}^{t}x(\tau)e^{-(t-\tau)}\,d\tau$$ (linear)
+*** LTI System
+A system which is both linear and time invariant. If we know the impulse response (output to input of $\delta(t)$) then we can compute the output for any input signal.
+$$x(t) \approx x_{\Delta}(t) = \sum_{k = -\infty}^{\infty} x(k\Delta)\Delta p_{\Delta}(t - k\Delta)$$ where $\Delta$ is very small.
+If the system response to $p_{\Delta}(t)$ is $h_{\Delta}(t)$ then using the LTI Property,
+$$y(t) \approx y_{\Delta}(t) = \sum_{k = -\infty}^{\infty} x(k\Delta)\Delta h_{\Delta}(t - k\Delta)$$
+As $\Delta \rightarrow 0$, the sums tend to integrals, and the pulse to the delta function. The approximation to the input becomes exact, becoming
+$$\lim_{\Delta \to 0} x_{\Delta}(t) = x(t) = \int_{-\infty}^{\infty}x(\tau)\delta(t-\tau)\,d\tau$$
+Similarly the output too becomes exact, becoming the convolution integral.
+\begin{equation}
+\label{eq:convolution-proof}
+\lim_{\Delta \to 0} y_{\Delta}(t) = y(t) = \int_{-\infty}^{\infty}x(\tau)h(t-\tau)\,d\tau
+\end{equation}
+where $h(t)$ denotes the /impulse/ response of the LTI system.
+*** Convolution :ATTACH:
+:PROPERTIES:
+:ID:       08cf0f34-2ee3-4e58-8604-ae1df2ecc87c
+:END:
+The convolution $v(t)$ of two signals $u_1(t)$ and $u_2(t)$ is given by
+\begin{equation}
+\label{eq:convolution-definition}
+v(t) = (u_1 * u_2)(t) = \int\limits_{-\infty}^{\infty}u_1(t-\tau)u_2(\tau)\,d\tau = \int\limits_{-\infty}^{\infty}u_1(\tau)u_2(t-\tau)\,d\tau
+\end{equation}
+We can get a delayed version of a signal by convolving it with a delayed impulse as follows:
+\begin{equation}
+\label{eq:convolution-delay}
+y_{1}(t) = u(t)*\delta(t - t_{1}) = u(t - t_{1})
+\end{equation}
+
+Equation \eqref{eq:convolution-delay} tells us how to model multipath channels in which multiple scattered versions of a transmitted signal $u(t)$ combine to give a recieved signal $y(t)$ which is a superposition of delayed versions of the transmitted signal (plus noise).
+$$y(t) = \alpha_{1}u(t - \tau_1) + \dots + \alpha_mu(t - \tau_m)$$
+From \eqref{eq:convolution-delay} we see that we can write
+$$y(t) = \alpha_1u(t)* \delta(t -\tau_1) + \dots + \alpha_mu(t) * \delta(t - \tau_{m}) = u(t) * (\alpha_1\delta(t - \tau_1) + \dots + \alpha_m\delta(t - \tau_m))$$
+Thus we can model the recieved signal as a convolution of the transmitted signal with a channel impulse response which is a linear combination of time shifted impulses:
+\begin{equation}
+\label{eq:channel-impulse-response}
+h(t) = a_1\delta(t-\tau_1) + \dots + a_m\delta(t - \tau_m)
+\end{equation}
+[[./.images/multipath_channel_illustration.png]]

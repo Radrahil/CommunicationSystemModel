@@ -1,0 +1,13 @@
+# Emacs / AUCTeX
+.auctex-auto/
+*~
+\#*\#
+
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz

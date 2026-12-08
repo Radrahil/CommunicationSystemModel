@@ -1,0 +1,70 @@
+
+% Created 2026-06-12 Fri 17:37
+% Intended LaTeX compiler: pdflatex
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{longtable}
+\usepackage{wrapfig}
+\usepackage{rotating}
+\usepackage[normalem]{ulem}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{capt-of}
+\usepackage{hyperref}
+\author{Rahil Prakash}
+\date{\today}
+\title{}
+\hypersetup{
+ pdfauthor={Rahil Prakash},
+ pdftitle={},
+ pdfkeywords={},
+ pdfsubject={},
+ pdfcreator={},
+ pdflang={English}}
+\begin{document}
+
+\tableofcontents
+
+\#+t** omm And Signal Theory
+\section{Linear Time-Invariant Systems}
+\label{sec:org76751ea}
+\subsection{System}
+\label{sec:org70f52be}
+A system takes input of one or more signals and outputs one or more signals (Think the Quadrature Down Converter)
+\subsubsection{Linear System}
+\label{sec:org203dcc4}
+Let \(x_1(t)\) and \(x_2(t)\) denote arbitrary input signals and let \(y_1(t)\) and \(y_2(t)\) be their outputs. Then, for arbitrary scalars \(a_1\) and \(a_2\), the response of the system to input $$a_1x_1(t) + a_2x_2(t)$$ is $$a_1y_1(t) + a_2y_2(t)$$.
+Examples:
+\begin{itemize}
+\item $$y(t) = \int_{t-1}^{t+1}x(\tau) \, d\tau$$ (time invariant)
+\item $$y(t) = (3-2j)x(1-t)$$ (time varying)
+\end{itemize}
+\subsubsection{Time Invariant System}
+\label{sec:org2abb191}
+Let \(y(t)\) denote the system response to an arbitrary signal \(x(t)\). If an arbitrary time shifted input causes the same time shift in the output it is time invariant. $$x_1(t) = x(t - \tau) \rightarrow y_1(t) = y(t -\tau)$$
+Examples:
+\begin{itemize}
+\item $$y(t) = e^{2x(t-1)}$$ (nonlinear)
+\item $$\int_{-\infty}^{t}x(\tau)e^{-(t-\tau)}\,d\tau$$ (linear)
+\end{itemize}
+\subsubsection{LTI System}
+\label{sec:org56d62f2}
+A system which is both linear and time invariant. If we know the impulse response (output to input of \(\delta(t)\)) then we can compute the output for any input signal.
+$$x(t) \approx x_{\Delta}(t) = \sum_{k = -\infty}^{\infty} x(k\Delta)\Delta p_{\Delta}(t - k\Delta)$$ where \(\Delta\) is very small.
+If the system response to \(p_{\Delta}(t)\) is \(h_{\Delta}(t)\) then using the LTI Property,
+$$y(t) \approx y_{\Delta}(t) = \sum_{k = -\infty}^{\infty} x(k\Delta)\Delta h_{\Delta}(t - k\Delta)$$
+As \(\Delta \rightarrow 0\), the sums tend to integrals, and the pulse to the delta function. The approximation to the input becomes exact, becoming
+$$\lim_{\Delta \to 0} x_{\Delta}(t) = x(t) = \int_{-\infty}^{\infty}x(\tau)\delta(t-\tau)\,d\tau$$
+Similarly the output too becomes exact, becoming the convolution integral.
+\begin{equation}
+\label{eq:1}
+\lim_{\Delta \to 0} y_{\Delta}(t) = y(t) = \int_{-\infty}^{\infty}x(\tau)h(t-\tau)\,d\tau
+\end{equation}
+where \(h(t)\) denotes the \emph{impulse} response of the LTI system.
+\subsubsection{Convolution}
+\label{sec:orgb60473e}
+The convolution \(v(t)\) of two signals \(u_1(t)\) and \(u_2(t)\) is given by \(v(t) = (u_1 \ast u_2)(t) = \int\limits_{-\infty}^{\infty}u_1(t-\tau)u_2(\tau)\,d\tau\)
+\end{document}
